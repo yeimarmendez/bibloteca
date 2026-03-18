@@ -7,21 +7,30 @@
   packages = [
     pkgs.nodejs_22
     pkgs.python3
+    pkgs.android-tools
+    pkgs.git
+    pkgs.git
+    pkgs.javaPackages.compiler.temurin-bin.jre-8
   ];
   # Sets environment variables in the workspace
-  env = {};
+  env = { };
   idx = {
     # Search for the extensions you want on https://open-vsx.org/ and use "publisher.id"
     extensions = [
       # "vscodevim.vim"
-      "google.gemini-cli-vscode-ide-companion"
+      "google.gemini-cli-vscode-ide-companion"  
+      "formulahendry.auto-rename-tag"
+      "yseop.vscode-yseopml"   
+      " formulahendry.auto-close-tag"   
+      "ms-vscode.azurecli"
+
     ];
     # Enable previews and customize configuration
     previews = {
       enable = true;
       previews = {
         web = {
-          command = ["python3" "-m" "http.server" "$PORT" "--bind" "0.0.0.0"];
+          command = [ "python3" "-m" "http.server" "$PORT" "--bind" "0.0.0.0" ];
           manager = "web";
         };
       };
